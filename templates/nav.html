@@ -1,0 +1,8 @@
+<header class=top>
+<a class=brand href="/">Chatter</a>
+<nav aria-label=Main>
+<a class=pill href="/" {% if page=='home' %}aria-current=page{% endif %}>Home</a>
+<a class=pill id=add href="/?add=1">Add friend</a>
+<a class=pill href="/account" {% if page=='account' %}aria-current=page{% endif %}>Account</a>
+</nav>
+</header>

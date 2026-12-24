@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<div class=auth>
+<h1>Chatter 🌙</h1>
+<p class=muted>No phone number, no email, no password. Your QR code is your key.</p>
+<h2>Welcome back</h2>
+<div id=scan class=stack><label class=btn>Upload / photograph QR<input class=file type=file accept=image/*></label>
+<button type=button>Scan with camera</button><video muted playsinline hidden></video><p class=err role=alert></p></div>
+<hr>
+<h2>New here?</h2>
+<form class=stack method=post action=/register enctype=multipart/form-data>
+<input type=hidden name=csrf value="{{ csrf() }}">
+<label class=photo><img id=preview alt="" hidden><span>Add photo</span><input class=file type=file name=photo accept=image/*></label>
+<label>What should friends call you?<input name=name required maxlength=30></label>
+<label>A line about you (optional)<textarea name=bio maxlength=150 rows=2></textarea></label>
+<button>Create my QR code</button>
+</form>
+</div>
+<script src="{{ url_for('static', filename='scan.js') }}"></script>
+<script src="{{ url_for('static', filename='login.js') }}"></script>
+<script>document.querySelector('[name=photo]').onchange=e=>{const f=e.target.files[0],i=document.getElementById('preview');if(f){i.src=URL.createObjectURL(f);i.hidden=false}}</script>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<div class=auth>
+<h1>Here's your key 🔑</h1>
+<img class=qr src="{{ qr }}" alt="Your secret login QR code">
+<p class=err>Save this now, we show it only once. Keep it private: anyone who has it can read your chats. If you lose it while logged out, the account can't be recovered.</p>
+<a href="{{ qr }}" download="chatter-login.png">Download my key</a>
+<a href="/">I've saved it, let's chat</a>
+</div>
+{% endblock %}

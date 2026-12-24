@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<div class=app>
+{% with page='account' %}{% include "nav.html" %}{% endwith %}
+<section class=page>
+<form class=stack method=post enctype=multipart/form-data>
+<input type=hidden name=csrf value="{{ csrf() }}">
+<label class=photo><img id=preview alt="" src="{{ url_for('avatar', uid=user.id) }}"><span>Change photo</span><input class=file type=file name=photo accept=image/*></label>
+<label>Name<input name=name value="{{ user.name }}" required maxlength=30></label>
+<label>Bio<textarea name=bio maxlength=150 rows=3>{{ user.bio or '' }}</textarea></label>
+<button>Save changes</button>
+</form>
+<div class=stack>
+<button type=button class=ghost onclick="document.getElementById('mineBox').showModal()">Show my QR</button>
+<form class=stack method=post action=/logout><input type=hidden name=csrf value="{{ csrf() }}"><button class=danger>Log out</button></form>
+</div>
+</section>
+</div>
+<dialog id=mineBox><strong>Let a friend scan this to add you</strong><img class=qr src="{{ qr }}" alt="Your contact QR code">
+<a href="{{ qr }}" download="chatter-contact.png">Download PNG</a>
+<form class=stack method=post action=/rotate onsubmit="return confirm('Old login QR stops working. Continue?')"><input type=hidden name=csrf value="{{ csrf() }}"><button class=ghost>New login QR</button></form>
+<form class=stack method=dialog><button>Close</button></form></dialog>
+<script>document.querySelector('[name=photo]').onchange=e=>{const f=e.target.files[0],i=document.getElementById('preview');if(f){i.src=URL.createObjectURL(f);i.hidden=false}}</script>
+{% endblock %}

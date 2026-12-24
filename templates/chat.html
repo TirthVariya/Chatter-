@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<div class=app id=app>
+{% with page='home' %}{% include "nav.html" %}{% endwith %}
+<aside>
+<input id=find placeholder="Find a friend" aria-label="Search people">
+<nav id=users></nav>
+</aside>
+<main>
+<header><button id=back aria-label=Back>&larr;</button><div><strong id=peer>Who do you want to talk to?</strong><small id=peerBio></small></div></header>
+<div id=log aria-live=polite></div>
+<form id=send hidden><input id=text maxlength=2000 placeholder="Say something…" aria-label=Message autocomplete=off required><button class=go aria-label=Send>&#10148;</button></form>
+</main>
+</div>
+<dialog id=addBox><strong>Scan your friend's QR</strong><label class=btn>Upload / photograph QR<input class=file type=file accept=image/*></label>
+<button type=button>Scan with camera</button><video muted playsinline hidden></video><p class=err role=alert></p><form method=dialog><button>Close</button></form></dialog>
+<script src="{{ url_for('static', filename='scan.js') }}"></script>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}
